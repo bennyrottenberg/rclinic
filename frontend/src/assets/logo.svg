@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" fill="none">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a78bfa"/>
+      <stop offset="100%" style="stop-color:#f0abfc"/>
+    </linearGradient>
+  </defs>
+  <text x="0" y="32" font-family="Georgia, serif" font-size="30" font-weight="700" fill="url(#logoGrad)">R</text>
+  <text x="24" y="32" font-family="Georgia, serif" font-size="16" font-weight="300" fill="#c4b5fd" letter-spacing="1"> - </text>
+  <text x="46" y="32" font-family="Georgia, serif" font-size="22" font-weight="400" fill="#c4b5fd" letter-spacing="3">Clinic</text>
+  <line x1="0" y1="38" x2="145" y2="38" stroke="url(#logoGrad)" stroke-width="0.5" opacity="0.5"/>
+</svg>

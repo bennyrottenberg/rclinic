@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id            Int       @id @default(autoincrement())
+  name          String
+  age           Int?
+  phone         String?
+  email         String?
+  medicalStatus String?   @map("medical_status")
+  anamnesis     String?
+  products      String?
+  notes         String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  treatments     Treatment[]
+  treatmentPlans TreatmentPlan[]
+  payments       Payment[]
+  photos         Photo[]
+
+  @@map("clients")
+}
+
+model TreatmentPlan {
+  id          Int       @id @default(autoincrement())
+  clientId    Int       @map("client_id")
+  name        String
+  description String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  client      Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  treatments  Treatment[]
+  payments    Payment[]
+
+  @@map("treatment_plans")
+}
+
+model Treatment {
+  id            Int       @id @default(autoincrement())
+  clientId      Int       @map("client_id")
+  planId        Int?      @map("plan_id")
+  date          DateTime  @default(now())
+  treatmentType String?   @map("treatment_type")
+  description   String
+  notes         String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  client        Client         @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  plan          TreatmentPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+  photos        Photo[]
+
+  @@map("treatments")
+}
+
+model Photo {
+  id            Int       @id @default(autoincrement())
+  clientId      Int       @map("client_id")
+  treatmentId   Int?      @map("treatment_id")
+  filename      String
+  type          String    @default("general") // "before", "after", "general"
+  uploadedAt    DateTime  @default(now()) @map("uploaded_at")
+
+  client        Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  treatment     Treatment? @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+
+  @@map("photos")
+}
+
+model Payment {
+  id            Int       @id @default(autoincrement())
+  clientId      Int       @map("client_id")
+  planId        Int?      @map("plan_id")
+  amount        Float
+  method        String?   // "cash", "credit", "transfer"
+  description   String?
+  date          DateTime  @default(now())
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  client        Client         @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  plan          TreatmentPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+
+  @@map("payments")
+}
+
+model InventoryItem {
+  id            Int       @id @default(autoincrement())
+  name          String
+  quantity      Int       @default(0)
+  minQuantity   Int       @default(0) @map("min_quantity")
+  price         Float?
+  notes         String?
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@map("inventory_items")
+}
